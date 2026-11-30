@@ -3,7 +3,7 @@
 # ===================================
 
 # Crear un ambiente virtual
-python3 -m venv .venv
+python -m venv .venv
 
 # Activar ambiente virtual
 source .venv/bin/activate
