@@ -119,18 +119,14 @@ grafico = alt.Chart(comparacion).encode(
 simuladas = grafico.transform_filter(alt.datum.Cartera == 'Aleatoria').mark_circle(
     color = '#60a5fa', size = 45, opacity = 0.35, 
 )
-
 rombo = grafico.mark_point(shape = 'diamond', filled = True, size = 240, opacity = 1)
 tu_cartera = rombo.transform_filter(alt.datum.Cartera == 'Tu cartera').encode(
     color = alt.value("#f97316"),
     )
-
 optima = rombo.transform_filter(alt.datum["Optima"]).encode(
     color = alt.value("#22c55e"),
 )
-
 st.altair_chart(simuladas + tu_cartera + optima)
-
 st.subheader("Composición de la cartera optima")
 composicion = pd.DataFrame({
     "Activo": tickers,
